@@ -12,7 +12,7 @@ STATIC_DIR = Path("static")
 
 def load_posts():
     posts = []
-    # Buscar archivos .md en todas las subcarpetas recursivamente
+    # Search for all .md files recursively
     for md_file in CONTENT_DIR.rglob("*.md"):
         fm_post = frontmatter.load(md_file)
         date = datetime.fromisoformat(str(fm_post["date"])).date()
@@ -33,20 +33,20 @@ def load_posts():
     return posts
 
 def group_posts_by_year(posts):
-    """Agrupa los posts por año"""
+    """Group posts by year"""
     grouped = defaultdict(list)
     for post in posts:
         grouped[post["year"]].append(post)
-    # Ordenar años de más reciente a más antiguo
+    # Sort years from most recent to oldest
     return dict(sorted(grouped.items(), reverse=True))
 
 def build():
-    # prepara salida
+    # prepare output
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True)
 
-    # copia estáticos
+    # copy static files
     if STATIC_DIR.exists():
         shutil.copytree(STATIC_DIR, DIST_DIR / "static")
 
@@ -61,12 +61,12 @@ def build():
     posts = load_posts()
     posts_by_year = group_posts_by_year(posts)
 
-    # render de posts individuales
+    # render individual posts
     for p in posts:
         html = post_tpl.render(post=p)
         (DIST_DIR / p["output_name"]).write_text(html, encoding="utf-8")
 
-    # render de index con listado agrupado por año
+    # render index with posts grouped by year
     index_html = index_tpl.render(posts=posts, posts_by_year=posts_by_year)
     (DIST_DIR / "index.html").write_text(index_html, encoding="utf-8")
 
