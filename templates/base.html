@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/static/styles.css" rel="stylesheet" />
+    <title>Blog</title>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">Pol Guasch kind of blog</h1>
+        <p class="subtitle">
+          Thoughts on building companies, teams and learning programming
+        </p>
+      </header>
+
+      <main class="main">
+        <section class="posts">
+          {% for year, year_posts in posts_by_year.items() %}
+          <div class="year-section">
+            <h2 class="year-title">{{ year }}</h2>
+            {% for p in year_posts %}
+            <article class="post-card">
+              <a href="{{ p.output_name }}" class="post-card-link">
+                <div class="post-meta">
+                  <time class="post-date"
+                    >{{ p.date.strftime('%d %B, %Y') }}</time
+                  >
+                  {% if p.tags %}
+                  <div class="post-tags">
+                    {% for tag in p.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                  {% endif %}
+                </div>
+                <h3 class="post-title">{{ p.title }}</h3>
+              </a>
+            </article>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2025. Made with ❤️</p>
+      </footer>
+    </div>
+  </body>
+</html>
